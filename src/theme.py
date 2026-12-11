@@ -24,7 +24,7 @@ PALETTES = {
                    bg1="#f7f5ff", bg2="#e9e5ff", blob1="rgba(99,102,241,.30)", blob2="rgba(236,72,153,.22)",
                    hue="40", scene="helix", warm="#ec4899"),
 }
-DEFAULT_THEME = "Ocean"
+DEFAULT_THEME = "Blue"   # the site uses this single palette; there is no theme switcher
 
 _CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -260,9 +260,8 @@ def safe_js(code):
 
 
 def current():
-    """Name of the selected palette (kept in session state so it follows across pages)."""
-    name = st.session_state.get("design_theme") or st.session_state.get("_wq_theme") or DEFAULT_THEME
-    return name if name in PALETTES else DEFAULT_THEME
+    """Name of the palette in use (always the blue theme)."""
+    return DEFAULT_THEME
 
 
 def _css(p):
@@ -291,20 +290,8 @@ def colors():
     return p["primary"], p["warm"], p["primary2"]
 
 
-def picker():
-    """Compact theme switcher (popover) shown at the top right of every page."""
-    if "design_theme" not in st.session_state and "_wq_theme" in st.session_state:
-        st.session_state["design_theme"] = st.session_state["_wq_theme"]   # widget state is reset on page change
-    _, right = st.columns([6, 1.5])
-    with right.popover("🎨 Theme", use_container_width=True):
-        st.segmented_control("Design theme", list(PALETTES), default=DEFAULT_THEME, key="design_theme",
-                             selection_mode="single", help="Four visual designs: palette + 3D hero scene.")
-    st.session_state["_wq_theme"] = current()
-
-
 def apply():
     """Inject the design system. Call once per run from the app entry point, before the page runs."""
-    picker()
     p = PALETTES[current()]
     st.markdown(f"<style>{_css(p)}</style>", unsafe_allow_html=True)
     st.html(f"<script>{safe_js(_GLOBAL_JS)}</script>", unsafe_allow_javascript=True)
