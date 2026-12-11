@@ -81,11 +81,9 @@ def test_gauge_ladder_leaderboard_and_cards_helpers(captured):
     assert "wq-step" in timeline
 
 
-def test_current_falls_back_for_unknown_theme(monkeypatch):
-    monkeypatch.setattr(st, "session_state", {"design_theme": "Nope"})
-    assert theme.current() == theme.DEFAULT_THEME
-    monkeypatch.setattr(st, "session_state", {"_wq_theme": "Aurora"})
-    assert theme.current() == "Aurora"
+def test_current_is_always_blue(monkeypatch):
+    monkeypatch.setattr(st, "session_state", {"design_theme": "Aurora", "_wq_theme": "Lagoon"})
+    assert theme.current() == "Blue" == theme.DEFAULT_THEME
 
 
 def test_matplotlib_follows_palette():
@@ -97,15 +95,13 @@ def test_matplotlib_follows_palette():
 
 @pytest.mark.skipif(not BinaryBundle.exists(), reason="trained files missing")
 @pytest.mark.parametrize("page", PAGES)
-@pytest.mark.parametrize("name", list(theme.PALETTES))
-def test_every_page_renders_in_every_theme(page, name):
+def test_every_page_renders_in_blue_theme(page):
     at = AppTest.from_file(os.path.join(ROOT, "app", "app.py"), default_timeout=120)
-    at.session_state["design_theme"] = name
     at.run()
     at.switch_page(f"views/{page}.py").run()
     assert not at.exception, [e.value for e in at.exception]
     css = " ".join(m.value for m in at.markdown if "--wq-primary" in m.value)
-    assert theme.PALETTES[name]["primary"] in css                 # the chosen palette is injected
+    assert theme.PALETTES["Blue"]["primary"] in css                 # the blue palette is injected
 
 
 def test_remove_stale_pages_dir_only_removes_folders_without_python_files(tmp_path):
