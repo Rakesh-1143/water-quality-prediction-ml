@@ -23,11 +23,8 @@ goto = st.session_state.pop("_goto_tool", None)
 if goto in TOOLS:
     st.session_state["dash_tool"] = goto
 
-binary, wqi, lstm = results("binary"), results("wqi"), results("lstm")
-k1, k2, k3, k4 = st.columns(4)
-if binary:
-    k1.metric("Potability accuracy", f"{binary['hybrid_average']['accuracy']:.1%}",
-              f"AUC {binary['hybrid_average']['roc_auc']:.3f}", delta_color="off")
+wqi, lstm = results("wqi"), results("lstm")
+k2, k3, k4 = st.columns(3)
 wqibin = results("wqibin")
 if wqibin:
     k2.metric("WQI good/poor accuracy", f"{wqibin['hybrid_average']['accuracy']:.1%}",

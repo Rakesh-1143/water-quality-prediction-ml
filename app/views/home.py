@@ -50,11 +50,8 @@ theme.timeline([("Split", "Stratified 70/15/15"), ("Preprocess", "Median impute 
                 ("Boost", "XGBoost fusion"), ("Evaluate", "Hold-out test set")])
 
 theme.section("Results", "Results at a glance", "Measured on data the models never saw during training or tuning.")
-binary, wqi, lstm = results("binary"), results("wqi"), results("lstm")
-m1, m2, m3 = st.columns(3)
-if binary:
-    m = binary["hybrid_average"]
-    m1.metric("Potability accuracy", f"{m['accuracy']:.1%}", f"AUC {m['roc_auc']:.3f}", delta_color="off")
+wqi, lstm = results("wqi"), results("lstm")
+m2, m3 = st.columns(2)
 if wqi:
     m2.metric("Multiclass WQI accuracy", f"{wqi['hybrid']['accuracy']:.1%}",
               f"macro-F1 {wqi['hybrid']['f1_macro']:.3f}", delta_color="off")
