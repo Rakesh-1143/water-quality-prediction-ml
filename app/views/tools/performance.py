@@ -1,4 +1,3 @@
-"""Dashboard tool: performance."""
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
@@ -9,13 +8,11 @@ from src.ui import require, results
 
 def render():
     binary = require(results("binary"), "train_model.py")
-    NAMES = {"accuracy": "Accuracy", "precision": "Precision", "recall": "Recall", "f1": "F1",
+    names = {"accuracy": "Accuracy", "precision": "Precision", "recall": "Recall", "f1": "F1",
              "roc_auc": "ROC-AUC", "rmse": "RMSE", "mae": "MAE"}
 
-
     def table(d):
-        return pd.DataFrame(d).T.rename(columns=NAMES).round(3)
-
+        return pd.DataFrame(d).T.rename(columns=names).round(3)
 
     st.caption("All numbers are test-set results (15% hold-out) from `model/train_model.py`.")
     t1, t2, t3, t4, t5 = st.tabs(["Comparison", "Ablation", "ROC & Loss", "SHAP", "Stability"])
@@ -37,12 +34,15 @@ def render():
         for name, pts in binary["roc"].items():
             ax.plot(pts["fpr"], pts["tpr"], label=name)
         ax.plot([0, 1], [0, 1], "k--", lw=0.8)
-        ax.set_xlabel("False positive rate"); ax.set_ylabel("True positive rate"); ax.legend(fontsize=7)
+        ax.set_xlabel("False positive rate")
+        ax.set_ylabel("True positive rate")
+        ax.legend(fontsize=7)
         st.pyplot(fig)
         fig, ax = plt.subplots(figsize=(6, 3))
         ax.plot(binary["loss_curve"]["loss"], label="Training loss")
         ax.plot(binary["loss_curve"]["val_loss"], label="Validation loss")
-        ax.set_xlabel("Epoch"); ax.legend()
+        ax.set_xlabel("Epoch")
+        ax.legend()
         st.pyplot(fig)
 
     with t4:

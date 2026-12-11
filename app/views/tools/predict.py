@@ -1,4 +1,3 @@
-"""Dashboard tool: predict."""
 import streamlit as st
 
 from src import theme
@@ -7,9 +6,9 @@ from src.wqi import compute_wqi
 
 
 def render():
-    TASKS = ["Kaggle potability label", "WQI-based good / poor"]
-    task = st.sidebar.radio("Prediction task", TASKS, key="task")
-    wqi_task = task == TASKS[1]
+    tasks = ["Kaggle potability label", "WQI-based good / poor"]
+    task = st.sidebar.radio("Prediction task", tasks, key="task")
+    wqi_task = task == tasks[1]
     bundle = require(wqibin_bundle() if wqi_task else binary_bundle(),
                      "train_model.py --task wqi" if wqi_task else "train_model.py")
     if wqi_task:
@@ -44,7 +43,8 @@ def render():
 
             good, bad = ("Water quality is GOOD (low WQI)", "Water quality is POOR (high WQI)") if wqi_task \
                 else ("Water is Safe for Drinking", "Water is NOT Safe for Drinking")
-            theme.gauge(max(p, 1 - p), "model confidence")
+            confidence = max(p, 1 - p)
+            theme.gauge(confidence, "model confidence")
             if p >= 0.5:
                 st.success(good)
             else:
@@ -53,7 +53,6 @@ def render():
                 st.write(f"WQI by formula: **{float(compute_wqi(X).iloc[0]):.1f}** "
                          f"(good if ≤ {bundle.wqi_cutoff:.1f})")
 
-            confidence = max(p, 1 - p)
             st.info(f"Model Confidence: {confidence:.1%}  (P({'good' if wqi_task else 'potable'}) = {p:.3f})")
             st.progress(float(confidence))
             st.caption(f"SHAP-initialised ANN: {float(p_nn[0]):.3f} · XGBoost: {float(p_xgb[0]):.3f} · "

@@ -1,9 +1,7 @@
-"""Dashboard tool: forecast."""
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-from src import theme
 from src.timeseries import break_at_gaps, clean_series, forecast_next
 from src.ui import lstm_bundle, require, results
 from src.wqi import PROFILES, class_name, classify_wqi

@@ -1,4 +1,3 @@
-"""Dashboard tool: overview with the main results at a glance."""
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st

@@ -1,7 +1,7 @@
 """End-to-end training pipelines: binary potability (IEEE paper) and multiclass WQI (abstract)."""
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, log_loss
+from sklearn.metrics import accuracy_score
 from sklearn.svm import SVR
 from xgboost import XGBClassifier
 
