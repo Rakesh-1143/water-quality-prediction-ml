@@ -7,7 +7,6 @@ fixed cut-offs (50/100/200/300) would put all samples in one class, so the four 
 are quartiles of the WQI distribution (relative quality levels).
 """
 import numpy as np
-import pandas as pd
 
 from config import FEATURES, WQI_CLASSES
 

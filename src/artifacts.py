@@ -30,7 +30,6 @@ class _Bundle:
         self.alpha, self.meta, self.stacker = alpha, meta, stacker
         self._explainer = None
 
-    # ---- inference -------------------------------------------------
     def components(self, X_raw):
         """Return (p_nn, p_xgb) for a DataFrame of raw features."""
         Xs = self.pre.transform(X_raw)
@@ -57,7 +56,6 @@ class _Bundle:
         self.explain(pd.DataFrame([[0.0] * len(FEATURES)], columns=FEATURES))
         return np.atleast_1d(self._explainer.expected_value)
 
-    # ---- persistence -----------------------------------------------
     def save(self, directory=ARTIFACT_DIR):
         os.makedirs(directory, exist_ok=True)
         p = _paths(directory, self.prefix)
